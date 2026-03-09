@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-consumer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka-consumer
+  template:
+    metadata:
+      labels:
+        app: kafka-consumer
+    spec:
+      containers:
+        - name: consumer
+          image: kafka-python-app:1.0
+          imagePullPolicy: Never
+          command: ["python", "-u", "consumer.py"]
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: kafka-controller-0.kafka-controller-headless.default.svc.cluster.local:9092
+            - name: KAFKA_TOPIC
+              value: temperature_measurements
