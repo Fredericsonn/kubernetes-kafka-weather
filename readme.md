@@ -12,6 +12,8 @@ The system runs inside a single-node Kubernetes cluster (kind) with Kafka deploy
 From the project root:
 
 chmod +x setup/*.sh log_scripts/*.sh
+
+# then 
 ./setup/bootstrap-all.sh
 
 # Reset the demo state (cleans the topic):
