@@ -18,14 +18,14 @@ chmod +x setup/*.sh log_scripts/*.sh
 
 # Reset the demo state (cleans the topic):
 
-./scripts/reset.sh
+../log_scripts/reset.sh
 
 # Watch the consumer:
 
-./scripts/watch-consumer.sh
+../log_scripts/watch-consumer.sh
 
-# Start the producer:
+# Watch the producer:
 
-./scripts/send-messages.sh
+../log_scripts/watch-producer.sh
 
 You should see temperature messages arriving every 5 seconds.
